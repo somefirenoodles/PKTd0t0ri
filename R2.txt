@@ -1,0 +1,23 @@
+enable
+configure terminal
+hostname R2
+interface Serial0/0/0
+ip address 10.0.0.9 255.255.255.252
+clock rate 64000
+no shutdown
+exit
+interface Serial0/0/1
+ip address 10.0.0.6 255.255.255.252
+no shutdown
+exit
+interface FastEthernet0/0
+ip address 192.168.30.1 255.255.255.0
+no shutdown
+exit
+router bgp 65003
+neighbor 10.0.0.10 remote-as 65004
+neighbor 10.0.0.5 remote-as 65002
+network 192.168.30.0 mask 255.255.255.0
+network 10.0.0.8 mask 255.255.255.252
+end
+write memory
